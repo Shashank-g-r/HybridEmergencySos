@@ -1,0 +1,22 @@
+{
+  "name": "Emergency SOS App",
+  "short_name": "SOS App",
+  "description": "Emergency SOS application with location sharing",
+  "start_url": "./login.html",
+  "display": "standalone",
+  "background_color": "#ff0058",
+  "theme_color": "#ff0058",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icons/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

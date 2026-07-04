@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | SOS App</title>
+  <link rel="stylesheet" href="login.css">
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+
+<div class="login-container">
+    <div class="card">
+        <h1 class="title">🔒 SOS Login</h1>
+        <p class="subtitle">Secure access to your emergency dashboard</p>
+
+        <input type="text" id="username" placeholder="Enter Username">
+        <input type="password" id="password" placeholder="Enter Password">
+
+        <button class="btn" onclick="login()">Login</button>
+        <button class="btn" onclick="showRegister()" style="margin-top: 10px; background: transparent; border: 1px solid white;">Register</button>
+
+        <div id="registerForm" style="display: none; margin-top: 20px;">
+          <input type="text" id="regUsername" placeholder="Choose Username">
+          <input type="password" id="regPassword" placeholder="Choose Password">
+          <input type="text" id="regPhone" placeholder="Your Phone Number">
+          <button class="btn" onclick="register()" style="background: #4CAF50;">Create Account</button>
+        </div>
+
+        <p class="footer">
+            © 2025 SOS Security System
+        </p>
+    </div>
+</div>
+
+<script>
+// Check if users exist in localStorage, if not initialize
+if(!localStorage.getItem('sos_users')) {
+  localStorage.setItem('sos_users', JSON.stringify([
+    {username: 'admin', password: '1234', phone: ''}
+  ]));
+}
+
+// Check if user is already logged in
+if(localStorage.getItem('current_user')) {
+  window.location.href = "index.html";
+}
+
+function showRegister() {
+  document.getElementById('registerForm').style.display = 'block';
+}
+
+function register() {
+  const username = document.getElementById("regUsername").value;
+  const password = document.getElementById("regPassword").value;
+  const phone = document.getElementById("regPhone").value;
+  
+  if(!username || !password || !phone) {
+    alert("All fields are required!");
+    return;
+  }
+  
+  const users = JSON.parse(localStorage.getItem('sos_users'));
+  
+  // Check if username already exists
+  if(users.find(u => u.username === username)) {
+    alert("Username already exists!");
+    return;
+  }
+  
+  // Add new user
+  users.push({username, password, phone});
+  localStorage.setItem('sos_users', JSON.stringify(users));
+  
+  alert("Registration successful! Please login.");
+  document.getElementById('registerForm').style.display = 'none';
+  document.getElementById('regUsername').value = '';
+  document.getElementById('regPassword').value = '';
+  document.getElementById('regPhone').value = '';
+}
+
+function login() {
+  const username = document.getElementById("username").value;
+  const password = document.getElementById("password").value;
+  
+  const users = JSON.parse(localStorage.getItem('sos_users'));
+  const user = users.find(u => u.username === username && u.password === password);
+  
+  if (user) {
+    // Store current user info with timestamp
+    const userSession = {
+      ...user,
+      loginTime: new Date().getTime()
+    };
+    localStorage.setItem('current_user', JSON.stringify(userSession));
+    window.location.href = "index.html";
+  } else {
+    alert("Invalid credentials!");
+  }
+}
+</script>
+
+</body>
+</html>

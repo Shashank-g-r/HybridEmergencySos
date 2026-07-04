@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Emergency SOS App</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+  <div class="header">
+    <h1>🚨 Emergency SOS</h1>
+    <button onclick="logout()" class="logout-btn">Logout</button>
+  </div>
+
+  <div class="container">
+    <button id="sosBtn" class="btn-danger">
+      🚨 SEND SOS EMERGENCY
+    </button>
+
+    <div class="card">
+      <h2>📍 Your Location</h2>
+      <p id="loc" class="location-text">Getting your location...</p>
+      <iframe id="map" width="100%" height="200" style="border:0; border-radius: 8px;" loading="lazy"></iframe>
+    </div>
+
+    <div class="card">
+      <h2>📞 Emergency Contacts</h2>
+      <p class="hint">Contacts will be saved until manually removed</p>
+      <div class="input-group">
+        <input id="contactInput" placeholder="Enter phone number" type="tel">
+        <button onclick="addContact()" class="btn">Add Contact</button>
+      </div>
+      <ul id="contactList" class="contact-list"></ul>
+    </div>
+
+    <div class="card">
+      <h2>📱 Shake Detection</h2>
+      <p>Shake your phone vigorously to trigger SOS</p>
+      <div class="shake-info">
+        <small>Shake sensitivity: Medium</small>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+  // Check if user is logged in
+  const currentUser = localStorage.getItem('current_user');
+  if (!currentUser) {
+      window.location.href = "login.html";
+  }
+  
+  function logout() {
+      if(confirm("Are you sure you want to logout?")) {
+          localStorage.removeItem('current_user');
+          window.location.href = "login.html";
+      }
+  }
+  </script>
+</body>
+</html>
